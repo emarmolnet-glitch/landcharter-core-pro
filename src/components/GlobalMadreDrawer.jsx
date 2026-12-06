@@ -177,19 +177,26 @@ export async function sendToMadreChat(payload) {
     try {
         const safePayload = payload || {};
         const moduloActual = safePayload.modulo_actual || safePayload.moduloActual || detectCurrentModule(safePayload.current_module || safePayload.modulo);
+        const activeLang = (typeof window !== 'undefined' && typeof window.getActiveLang === 'function')
+            ? window.getActiveLang()
+            : ((typeof localStorage !== 'undefined' && (localStorage.getItem('landcharter_lang') || localStorage.getItem('seacharter_lang') || localStorage.getItem('rodahmar_lang') || localStorage.getItem('core_pro_lang'))) || 'es');
+
         const enrichedPayload = {
             ...safePayload,
             suite: "Land Charter",
             modulo_actual: moduloActual,
             origen: safePayload.origen || "Land Charter",
-            current_module: safePayload.current_module || "land_charter"
+            current_module: safePayload.current_module || "land_charter",
+            uiLanguage: activeLang,
+            lang: activeLang
         };
 
         const response = await fetch(`${DATA_BRIDGE_URL}/.netlify/functions/madre-chat`, {
             method: 'POST',
             headers: { 
                 'Content-Type': 'application/json',
-                'Accept': 'application/json'
+                'Accept': 'application/json',
+                'X-Maritime-Lang': activeLang
             },
             body: JSON.stringify(enrichedPayload)
         });

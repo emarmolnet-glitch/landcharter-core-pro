@@ -3411,10 +3411,14 @@ function ForwarderWorkspaceInner(props = {}) {
               await roadSyncFn(dataBridgePayloadObject);
             }
           }
+          const activeLang = (typeof window !== 'undefined' && typeof window.getActiveLang === 'function')
+            ? window.getActiveLang()
+            : ((typeof localStorage !== 'undefined' && (localStorage.getItem('landcharter_lang') || localStorage.getItem('seacharter_lang') || localStorage.getItem('rodahmar_lang') || localStorage.getItem('core_pro_lang'))) || 'es');
+          const syncBody = { ...dataBridgePayloadObject, uiLanguage: activeLang, lang: activeLang };
           await fetch(getApiUrl('/api/projects/sync-road'), {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: currentPayloadString,
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Maritime-Lang': activeLang },
+            body: JSON.stringify(syncBody),
           }).catch(() => null);
         } catch (syncBridgeErr) {
           console.warn('[Data Bridge] Error al enviar dataBridgePayloadObject en handleSyncDataBridge:', syncBridgeErr);
