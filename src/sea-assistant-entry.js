@@ -215,11 +215,11 @@ function updateAiUI(type) {
 
   if (normalized === 'cerebro') {
     dot.className = "sca-presence-dot w-2.5 h-2.5 rounded-full shrink-0 bg-[#6366f1]";
-    title.textContent = "🧠 Cerebro.ia";
+    title.textContent = (lang === 'en' && typeof window !== 'undefined' && typeof window.tr === 'function') ? window.tr("🧠 Cerebro.ia", 'en') : "🧠 Cerebro.ia";
     input.placeholder = getAssistantI18nText('cerebroPlaceholder', lang);
   } else {
     dot.className = "sca-presence-dot w-2.5 h-2.5 rounded-full shrink-0 bg-green-500";
-    title.textContent = "🤖 Asistente Core";
+    title.textContent = (lang === 'en' && typeof window !== 'undefined' && typeof window.tr === 'function') ? window.tr("🤖 Asistente Core", 'en') : "🤖 Asistente Core";
     input.placeholder = getAssistantI18nText('asistentePlaceholder', lang);
   }
 }
@@ -241,17 +241,28 @@ if (typeof window !== 'undefined') {
 }
 
 function createMessage(role, text, options = {}) {
+  let effectiveText = text;
+  if (role === "assistant" && typeof window !== "undefined" && typeof window.tr === "function") {
+    const activeLang = typeof window.getActiveLang === "function" ? window.getActiveLang() : (window.currentLanguage || "es");
+    if (activeLang === "en") {
+      effectiveText = window.tr(text, "en");
+    }
+  }
+
   const message = document.createElement("article");
   message.className = `sca-message sca-message--${role}${options.error ? " sca-message--error" : ""}`;
   message.dataset.role = role;
-  message.dataset.messageText = String(text || "");
+  message.dataset.messageText = String(effectiveText || "");
 
   let chivatoHTML = '';
   if (role === "assistant" && !options.error) {
+    const isEn = typeof window !== "undefined" && (window.currentLanguage === "en" || (typeof window.getActiveLang === "function" && window.getActiveLang() === "en"));
     if (options.aiType === 'cerebro') {
-      chivatoHTML = `<div style="font-size: 10px; font-weight: 600; color: #6366f1; margin-bottom: 4px; padding-left: 4px;">🧠 Cerebro.ia (Data Bridge)</div>`;
+      const chivatoLabel = isEn && typeof window.tr === "function" ? window.tr("🧠 Cerebro.ia (Data Bridge)", "en") : "🧠 Cerebro.ia (Data Bridge)";
+      chivatoHTML = `<div style="font-size: 10px; font-weight: 600; color: #6366f1; margin-bottom: 4px; padding-left: 4px;">${chivatoLabel}</div>`;
     } else if (options.aiType === 'local' || options.aiType === 'core' || options.aiType === 'asistente') {
-      chivatoHTML = `<div style="font-size: 10px; font-weight: 600; color: #10b981; margin-bottom: 4px; padding-left: 4px;">🤖 Asistente Core</div>`;
+      const chivatoLabel = isEn && typeof window.tr === "function" ? window.tr("🤖 Asistente Core", "en") : "🤖 Asistente Core";
+      chivatoHTML = `<div style="font-size: 10px; font-weight: 600; color: #10b981; margin-bottom: 4px; padding-left: 4px;">${chivatoLabel}</div>`;
     }
   }
 
@@ -265,7 +276,7 @@ function createMessage(role, text, options = {}) {
   bubble.className = "sca-bubble p-3 rounded-xl break-words text-[13px]";
   if (role === "assistant" && !options.error) {
     bubble.classList.add("sca-markdown");
-    bubble.innerHTML = DOMPurify.sanitize(marked.parse(text, {
+    bubble.innerHTML = DOMPurify.sanitize(marked.parse(effectiveText, {
       async: false,
       breaks: true,
       gfm: true,
@@ -275,7 +286,7 @@ function createMessage(role, text, options = {}) {
       link.rel = "noopener noreferrer";
     });
   } else {
-    bubble.textContent = text;
+    bubble.textContent = effectiveText;
   }
   
   message.appendChild(bubble);
@@ -1989,7 +2000,14 @@ function createAiAlertsStore(toggleButton) {
 }
 
 function createProactiveGreeting(moduleName) {
-  return `¡Hola! Veo que estás trabajando en la sección de ${moduleName}. ¿Quieres que analicemos si falta algún dato, comprobemos si todo es correcto, o velemos por lo que deberías modificar según tu estrategia comercial?`;
+  const baseGreeting = `¡Hola! Veo que estás trabajando en la sección de ${moduleName}. ¿Quieres que analicemos si falta algún dato, comprobemos si todo es correcto, o velemos por lo que deberías modificar según tu estrategia comercial?`;
+  if (typeof window !== "undefined" && typeof window.tr === "function") {
+    const activeLang = typeof window.getActiveLang === "function" ? window.getActiveLang() : (window.currentLanguage || "es");
+    if (activeLang === "en") {
+      return window.tr(baseGreeting, "en");
+    }
+  }
+  return baseGreeting;
 }
 
 function monitorActiveModule(aiAlertsStore, statusElement) {
@@ -2284,16 +2302,30 @@ const fileInput = root.querySelector("#sca-file-input");
   };
 
   const createAndSpeakAssistantMessage = (text, options = {}) => {
-    const message = createMessage("assistant", text, options);
+    let effectiveText = text;
+    if (typeof window !== "undefined" && typeof window.tr === "function") {
+      const activeLang = typeof window.getActiveLang === "function" ? window.getActiveLang() : (window.currentLanguage || "es");
+      if (activeLang === "en") {
+        effectiveText = window.tr(text, "en");
+      }
+    }
+    const message = createMessage("assistant", effectiveText, options);
     appendMessage(message);
-    if (!options.error) speakText(text);
+    if (!options.error) speakText(effectiveText);
     return message;
   };
 
   const replaceWithAssistantMessage = (target, text, options = {}) => {
-    const message = createMessage("assistant", text, options);
+    let effectiveText = text;
+    if (typeof window !== "undefined" && typeof window.tr === "function") {
+      const activeLang = typeof window.getActiveLang === "function" ? window.getActiveLang() : (window.currentLanguage || "es");
+      if (activeLang === "en") {
+        effectiveText = window.tr(text, "en");
+      }
+    }
+    const message = createMessage("assistant", effectiveText, options);
     target.replaceWith(message);
-    if (!options.error) speakText(text);
+    if (!options.error) speakText(effectiveText);
     return message;
   };
 

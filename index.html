@@ -16174,7 +16174,15 @@
                 "Datos del Addendum GENCON importados correctamente.": "GENCON Addendum data successfully imported.",
                 "Datos del Addendum ASBATANKVOY importados correctamente.": "ASBATANKVOY Addendum data successfully imported.",
                 "¡Borrador copiado al portapapeles!": "Draft copied to clipboard!",
-                "Datos sincronizados desde el Estimador": "Data synchronized from Estimator"
+                "Datos sincronizados desde el Estimador": "Data synchronized from Estimator",
+                "Operación completa calculada: costes, PDAs, ajustes, ruta, fletes y demoras.": "Complete operation calculated: costs, PDAs, adjustments, route, freights and demurrage.",
+                "Especificaciones del buque y carga validadas correctamente.": "Vessel and cargo specifications validated successfully.",
+                "Calculando operación completa...": "Calculating complete operation...",
+                "Cost-Plus sincronizado con la ruta": "Cost-Plus synchronized with route",
+                "Calcula una ruta antes de sincronizar Cost-Plus": "Calculate a route before synchronizing Cost-Plus",
+                "Cálculos actualizados": "Calculations updated",
+                "Nueva estimación iniciada en estado cero.": "New estimation started from scratch.",
+                "Viaje guardado correctamente": "Voyage saved successfully"
             },
             fr: {
                 "Base de datos Mundial WPI cargada": "Base de données mondiale WPI chargée",
@@ -16562,14 +16570,27 @@
                 const strMsg = typeof msg === 'string' ? msg : String(msg);
                 if (!lang || lang === 'es') return strMsg;
 
+                if (lang === 'en' && typeof window !== 'undefined' && typeof window.tr === 'function') {
+                    const direct = window.tr(strMsg, 'en');
+                    if (direct && direct !== strMsg) return direct;
+                }
+
                 const tMap = (typeof toastTranslations !== 'undefined' ? toastTranslations[lang] : (typeof window !== 'undefined' && window.toastTranslations ? window.toastTranslations[lang] : null));
-                if (!tMap) return strMsg;
+                if (!tMap) {
+                    if (lang === 'en' && typeof window !== 'undefined' && typeof window.tr === 'function') {
+                        return window.tr(strMsg, 'en');
+                    }
+                    return strMsg;
+                }
 
                 let translated = strMsg;
                 for (const [key, val] of Object.entries(tMap)) {
                     if (key && val) {
                         translated = translated.replaceAll(key, val);
                     }
+                }
+                if (lang === 'en' && typeof window !== 'undefined' && typeof window.tr === 'function') {
+                    translated = window.tr(translated, 'en');
                 }
                 return translated;
             } catch (err) {
@@ -31669,7 +31690,7 @@ function createRouteAnchorElement(type) {
         function showToast(message, isSpinner = false, variant = 'success') {
             try {
                 const selector = typeof document !== 'undefined' ? document.getElementById('language-selector') : null;
-                const currentLang = (selector && selector.value) || (typeof localStorage !== 'undefined' && localStorage.getItem('seacharter_lang')) || 'es';
+                const currentLang = (selector && selector.value) || (typeof localStorage !== 'undefined' && localStorage.getItem('seacharter_lang')) || (typeof window !== 'undefined' && (window.currentLanguage || (typeof window.getActiveLang === 'function' && window.getActiveLang()))) || 'es';
 
                 let translatedMessage = message;
                 try {
@@ -31681,6 +31702,10 @@ function createRouteAnchorElement(type) {
                     }
                 } catch (e) {
                     translatedMessage = message;
+                }
+
+                if ((currentLang === 'en' || (typeof window !== 'undefined' && (window.currentLanguage === 'en' || (typeof window.getActiveLang === 'function' && window.getActiveLang() === 'en')))) && typeof window !== 'undefined' && typeof window.tr === 'function') {
+                    translatedMessage = window.tr(translatedMessage, 'en');
                 }
 
                 const toast = document.getElementById('toast');

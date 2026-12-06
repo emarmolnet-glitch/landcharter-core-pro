@@ -90,6 +90,42 @@ const DYNAMIC_EN_PATTERNS = [
   { regex: /^(\d+)\s+pallets?$/i, replacer: (_m, n) => `${n} pallet${n === '1' ? '' : 's'}` },
   { regex: /^(\d+)\s+(?:días|día|dias|dia)$/i, replacer: (_m, n) => `${n} day${n === '1' ? '' : 's'}` },
   { regex: /^(\d+)\s+horas?$/i, replacer: (_m, n) => `${n} hour${n === '1' ? '' : 's'}` },
+  // Proactive assistant greeting with dynamic module name
+  {
+    regex: /^¡?Hola!?\s+Veo que estás trabajando en la sección de (.+?)\.\s*¿Quieres que analicemos si falta algún dato, comprobemos si todo es correcto, o velemos por lo que deberías modificar según tu estrategia comercial\??$/i,
+    replacer: (_m, mod) => {
+      const modMap = {
+        'mapa': 'Map',
+        'calculadora': 'Calculator',
+        'decisiones': 'Decisions',
+        'tracking': 'Tracking',
+        'densidad': 'Density',
+        'coincidencia': 'Matching',
+        'editor': 'Editor',
+        'editor asbatankvoy': 'ASBATANKVOY Editor',
+        'auditoría': 'Audit',
+        'auditoria': 'Audit',
+        'fcl': 'FCL',
+        'cbam': 'CBAM'
+      };
+      const cleanMod = mod.trim().toLowerCase();
+      const translatedMod = modMap[cleanMod] || tr(mod, 'en') || mod;
+      return `Hello! I see you are working on the ${translatedMod} section. Would you like us to analyze if any data is missing, check if everything is correct, or look into what you should modify according to your commercial strategy?`;
+    }
+  },
+  // Cerebro handoff to Core Assistant
+  {
+    regex: /^(?:✅\s*)?Los cálculos de Cerebro se han volcado en pantalla\.\s*Ya estoy al mando\.\s*¿Quieres que ajustemos márgenes, servicios adicionales o generemos el reporte\??$/i,
+    replacer: (m) => {
+      const hasCheck = m.trim().startsWith('✅');
+      return (hasCheck ? '✅ ' : '') + "Cerebro's calculations have been loaded on screen. I am now in control. Would you like to adjust margins, additional services, or generate the report?";
+    }
+  },
+  // Complete operation calculated toast
+  {
+    regex: /^Operación completa calculada:\s*costes,\s*PDAs,\s*ajustes,\s*ruta,\s*fletes\s+y\s+demoras\.?$/i,
+    replacer: () => 'Complete operation calculated: costs, PDAs, adjustments, route, freights and demurrage.'
+  },
   // Concatenated alerts & labels
   {
     regex: /^(Alerta|Error|Éxito|Aviso|Coste total|Distancia total|Tiempo estimado|Tiempo de tránsito):\s*(.*)$/i,
