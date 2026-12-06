@@ -320,3 +320,33 @@ test('6. Outgoing fetch calls to DataBridge send X-Maritime-Lang and uiLanguage'
   assert.match(assistantSource, /X-Maritime-Lang/);
   assert.match(assistantSource, /uiLanguage/);
 });
+
+test('7. Assistant messages, Cerebro handoff, calculated operation toasts translate to English, and /api/routing/truck is properly routed', async () => {
+  const { tr } = await import('../src/i18n/staticEnglishRuntime.mjs');
+
+  // 1. Proactive greeting in en
+  const greetingEs = '¡Hola! Veo que estás trabajando en la sección de Mapa. ¿Quieres que analicemos si falta algún dato, comprobemos si todo es correcto, o velemos por lo que deberías modificar según tu estrategia comercial?';
+  const greetingEn = tr(greetingEs, 'en');
+  assert.match(greetingEn, /^Hello! I see you are working on the Map section\./);
+
+  // Dynamic module greeting test
+  const calcGreetingEs = '¡Hola! Veo que estás trabajando en la sección de Calculadora. ¿Quieres que analicemos si falta algún dato, comprobemos si todo es correcto, o velemos por lo que deberías modificar según tu estrategia comercial?';
+  const calcGreetingEn = tr(calcGreetingEs, 'en');
+  assert.match(calcGreetingEn, /^Hello! I see you are working on the Calculator section\./);
+
+  // 2. Cerebro handoff to Core Assistant in en
+  const handoffEs = '✅ Los cálculos de Cerebro se han volcado en pantalla. Ya estoy al mando. ¿Quieres que ajustemos márgenes, servicios adicionales o generemos el reporte?';
+  const handoffEn = tr(handoffEs, 'en');
+  assert.match(handoffEn, /Cerebro's calculations have been loaded on screen\. I am now in control/);
+
+  // 3. Toast of operation calculated in en
+  const toastEs = 'Operación completa calculada: costes, PDAs, ajustes, ruta, fletes y demoras.';
+  const toastEn = tr(toastEs, 'en');
+  assert.equal(toastEn, 'Complete operation calculated: costs, PDAs, adjustments, route, freights and demurrage.');
+
+  // 4. Verify /api/routing/truck in _redirects and public/_redirects
+  const redirects = readFileSync(new URL('../_redirects', import.meta.url), 'utf8');
+  const pubRedirects = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8');
+  assert.match(redirects, /\/api\/routing\/truck\s+\/\.netlify\/functions\/routing-truck\s+200!/);
+  assert.match(pubRedirects, /\/api\/routing\/truck\s+\/\.netlify\/functions\/routing-truck\s+200!/);
+});
