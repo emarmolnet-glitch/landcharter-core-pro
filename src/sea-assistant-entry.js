@@ -466,6 +466,7 @@ async function requestAssistantResponse(userText, historyElement, signal, attach
 
       response = await fetch(endpointUrl, {
         method: "POST",
+        headers: { "X-Maritime-Lang": uiLanguage },
         body: formData,
         signal,
       });
@@ -477,6 +478,7 @@ async function requestAssistantResponse(userText, historyElement, signal, attach
       sanitizedPayload.mensaje = userText;
       sanitizedPayload.message = userText;
       sanitizedPayload.uiLanguage = uiLanguage;
+      sanitizedPayload.lang = uiLanguage;
       sanitizedPayload.agentType = agentType;
       sanitizedPayload.transportMode = currentTransportMode;
       sanitizedPayload.globalTransportMode = currentTransportMode;
@@ -485,7 +487,7 @@ async function requestAssistantResponse(userText, historyElement, signal, attach
 
       response = await fetch(endpointUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "X-Maritime-Lang": uiLanguage },
         body: JSON.stringify(sanitizedPayload),
         signal,
       });

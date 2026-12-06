@@ -467,9 +467,14 @@ export async function syncRoadMetricsToBridge(options = {}) {
             return { success: false, error: 'fetch not available', payload };
         }
 
+        const activeLang = options.lang || (typeof window !== 'undefined' && typeof window.getActiveLang === 'function' ? window.getActiveLang() : (typeof localStorage !== 'undefined' && (localStorage.getItem('landcharter_lang') || localStorage.getItem('seacharter_lang') || localStorage.getItem('rodahmar_lang') || localStorage.getItem('core_pro_lang'))) || 'es');
+        payload.uiLanguage = payload.uiLanguage || activeLang;
+        payload.lang = payload.lang || activeLang;
+
         const headers = {
             'Content-Type': 'application/json',
             Accept: 'application/json',
+            'X-Maritime-Lang': activeLang,
             ...(options.token ? { Authorization: `Bearer ${options.token}` } : {})
         };
 

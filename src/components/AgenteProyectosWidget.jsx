@@ -401,6 +401,7 @@ Contexto actual del proyecto: ${projectContext}`;
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'X-Maritime-Lang': currentUiLang,
         },
         body: JSON.stringify({
           modulo: 'proyectos',
@@ -408,6 +409,7 @@ Contexto actual del proyecto: ${projectContext}`;
           message: raw,
           text: raw,
           uiLanguage: currentUiLang,
+          lang: currentUiLang,
           agentType: 'proyectos',
           systemInstruction: dynamicSystemInstruction,
           projectContext,

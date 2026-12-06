@@ -1428,7 +1428,14 @@ async function loadActiveFleet() {
             return;
         }
 
-        const response = await fetch(`https://calm-shortbread-55bcfc.netlify.app/.netlify/functions/get-active-fleet?ref=${encodeURIComponent(currentRef)}`);
+        const activeLang = (typeof window !== 'undefined' && typeof window.getActiveLang === 'function')
+            ? window.getActiveLang()
+            : ((typeof localStorage !== 'undefined' && (localStorage.getItem('landcharter_lang') || localStorage.getItem('seacharter_lang') || localStorage.getItem('rodahmar_lang') || localStorage.getItem('core_pro_lang'))) || 'es');
+        const response = await fetch(`https://calm-shortbread-55bcfc.netlify.app/.netlify/functions/get-active-fleet?ref=${encodeURIComponent(currentRef)}`, {
+            headers: {
+                'X-Maritime-Lang': activeLang
+            }
+        });
         const result = await response.json();
 
         if (result.success && result.data && window.GlobalFleetGlobe) {

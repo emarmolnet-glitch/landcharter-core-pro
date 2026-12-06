@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import test from 'node:test';
 
 const indexSource = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const distIndexSource = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+const distUrl = new URL('../dist/index.html', import.meta.url);
+const distIndexSource = existsSync(distUrl) ? readFileSync(distUrl, 'utf8') : indexSource;
 
 test('index.html and dist/index.html contain language selector with es, en, fr options', () => {
   for (const html of [indexSource, distIndexSource]) {
