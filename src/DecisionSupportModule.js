@@ -1004,7 +1004,7 @@ export function buildOrdenDeCargaHTMLTemplate(state = {}, mods = {}) {
         <div style="border-bottom: 2px solid #1e40af; padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-start;">
           <div>
             <h1 style="margin: 0; font-size: 18px; font-weight: 800; color: #1e3a8a; letter-spacing: -0.5px;">ORDEN DE CARGA Y CONTRATO DE TRANSPORTE TERRESTRE</h1>
-            <p style="margin: 3px 0 0; font-size: 11px; color: #475569; font-weight: 600;">RODAHMAR ROAD LOGISTICS · CONDICIONES ESTRATÉGICAS (OPCIÓN B)</p>
+            <p style="margin: 3px 0 0; font-size: 11px; color: #475569; font-weight: 600;">CORE PRO ROAD LOGISTICS · CONDICIONES ESTRATÉGICAS (OPCIÓN B)</p>
           </div>
           <div style="text-align: right;">
             <div style="font-size: 13px; font-weight: 800; color: #1e40af;">Ref: ${refNo}</div>
@@ -1016,7 +1016,7 @@ export function buildOrdenDeCargaHTMLTemplate(state = {}, mods = {}) {
           <tr>
             <td style="width: 50%; padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; vertical-align: top;">
               <strong style="color: #1e3a8a; font-size: 11px;">1. OPERADOR DE TRANSPORTE / CARGADOR</strong><br/>
-              <strong>RODAHMAR ROAD LOGISTICS S.L.</strong><br/>
+              <strong>CORE PRO ROAD LOGISTICS S.L.</strong><br/>
               Dpto. Tráfico & Fletamento Terrestre<br/>
               Bussiness ID: ES-B88291024
             </td>
@@ -1086,7 +1086,7 @@ export function buildOrdenDeCargaHTMLTemplate(state = {}, mods = {}) {
 
         <div style="margin-top: 24px; display: flex; justify-content: space-between; border-top: 1px solid #cbd5e1; pt: 16px;">
           <div style="width: 45%; text-align: center;">
-            <p style="font-size: 10px; color: #64748b; margin-bottom: 35px;">Por RODAHMAR ROAD LOGISTICS</p>
+            <p style="font-size: 10px; color: #64748b; margin-bottom: 35px;">Por CORE PRO ROAD LOGISTICS</p>
             <div style="border-top: 1px dashed #94a3b8; width: 70%; margin: 0 auto;"></div>
             <p style="font-size: 9px; color: #94a3b8; margin-top: 4px;">Firma y Sello Autorizado</p>
           </div>

@@ -44,7 +44,7 @@ function serialize(row: typeof charterDossiers.$inferSelect, includePayload = fa
 function generateReference() {
   const year = new Date().getUTCFullYear();
   const random = Math.floor(1000 + Math.random() * 9000);
-  return `RDM/${year}-${random}`;
+  return `CCP/${year}-${random}`;
 }
 
 function isDescriptiveReference(str: string): boolean {

@@ -28,7 +28,7 @@ namespace SeaCharter.Models.Pricing
         public decimal TotalSellAmount => Lines.Sum(line => line.SellAmount);
 
         public string LegalDisclaimer { get; set; } =
-            "Quotation subject to carrier space, equipment availability, final booking confirmation, applicable local charges, taxes, duties, customs inspections, congestion, force majeure events and any carrier or terminal surcharges valid at time of shipment. Rates are confidential and issued without prejudice to Rodahmar Shipping's standard terms and conditions.";
+            "Quotation subject to carrier space, equipment availability, final booking confirmation, applicable local charges, taxes, duties, customs inspections, congestion, force majeure events and any carrier or terminal surcharges valid at time of shipment. Rates are confidential and issued without prejudice to LandCharter Core PRO's standard terms and conditions.";
     }
 
     public class SalesQuoteLine

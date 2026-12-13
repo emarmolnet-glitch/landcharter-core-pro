@@ -130,7 +130,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval'; script-src * 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:; connect-src * wss: https:; img-src * data: blob:; style-src * 'unsafe-inline';">
-    <title>Land Charter Core PRO - Flujo Completo RODAHMAR ROAD</title>
+    <title>LandCharter Core PRO - Road & Multimodal Logistics Platform</title>
     <!-- Favicon LandCharter -->
     <link rel="icon" type="image/png" href="assets/landcharter-icon.png">
     <!-- Icono iOS LandCharter -->
@@ -566,14 +566,14 @@
                 const randomValues = new Uint32Array(1);
                 if (globalObject.crypto?.getRandomValues) globalObject.crypto.getRandomValues(randomValues);
                 else randomValues[0] = Math.floor(Math.random() * 0xFFFFFFFF);
-                return `RDM/${new Date().getFullYear()}-${String(randomValues[0] % 10000).padStart(4, '0')}`;
+                return `CCP/${new Date().getFullYear()}-${String(randomValues[0] % 10000).padStart(4, '0')}`;
             };
             const generateNextVoyageRef = function(currentReference) {
                 if (isSubordinateIframe() && !hasPriorReference() && !currentReference) return null;
                 const year = new Date().getFullYear();
-                const match = normalizeReference(currentReference).match(/^RDM\/(\d{4})-(\d{4})$/);
+                const match = normalizeReference(currentReference).match(/^(?:CCP|RDM)\/(\d{4})-(\d{4})$/);
                 if (!match || Number(match[1]) !== year) return generateVoyageRef();
-                return `RDM/${year}-${String((Number(match[2]) + 1) % 10000).padStart(4, '0')}`;
+                return `CCP/${year}-${String((Number(match[2]) + 1) % 10000).padStart(4, '0')}`;
             };
             const getCurrentReference = function() {
                 return activeCachedReference || readUrlReference() || readSessionReference() || '';
@@ -9397,7 +9397,7 @@
                 <i class="fa-solid fa-truck text-base"></i>
             </div>
             <div>
-                <h1 class="text-xs md:text-sm font-bold text-white tracking-tight">Land Charter Core PRO <span class="text-[9px] md:text-[10px] bg-blue-500/20 text-blue-400 px-1.5 py-0.5 rounded border border-blue-500/30 ml-1 md:ml-2">RODAHMAR ROAD ENGINE</span></h1>
+                <h1 class="text-xs md:text-sm font-bold text-white tracking-tight">Land Charter Core PRO <span class="text-[9px] md:text-[10px] bg-blue-500/20 text-blue-400 px-1.5 py-0.5 rounded border border-blue-500/30 ml-1 md:ml-2">CORE PRO ROAD ENGINE</span></h1>
             </div>
         </div>
 
@@ -12770,8 +12770,8 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="font-bold text-blue-600">Owners (Box 3)</label>
-                            <input type="text" id="gc-owner-name" class="w-full border rounded px-2 py-1 font-bold mb-1" value="RODAHMAR SHIPPING SL" oninput="syncGencon()">
-                            <textarea id="gc-owner-addr" class="w-full border rounded px-2 py-1 text-xs" rows="2" oninput="syncGencon()">Calle Lérida 118, Barcelona</textarea>
+                            <input type="text" id="gc-owner-name" class="w-full border rounded px-2 py-1 font-bold mb-1" value="LandCharter Core PRO" oninput="syncGencon()">
+                            <textarea id="gc-owner-addr" class="w-full border rounded px-2 py-1 text-xs" rows="2" oninput="syncGencon()">Address / City, Country</textarea>
                         </div>
                         <div>
                             <label class="font-bold text-blue-600">Charterers (Box 4)</label>
@@ -13168,7 +13168,7 @@
                     <div class="overflow-x-auto w-full -mx-4 px-4 sm:mx-0 sm:px-0">
                         <table class="gencon-grid w-full">
                             <tr>
-                                <td class="gencon-box w-1/2" colspan="2"><div class="gencon-box-title">1. Shipbroker</div><div class="font-bold">RODAHMAR SHIPPING SL</div></td>
+                                <td class="gencon-box w-1/2" colspan="2"><div class="gencon-box-title">1. Shipbroker</div><div class="font-bold">LandCharter Core PRO</div></td>
                                 <td class="gencon-box w-1/2" colspan="2"><div class="gencon-box-title">2. Place and date</div><div class="font-bold"><span class="lbl-place"></span>, <span class="lbl-date"></span></div></td>
                             </tr>
                             <tr>
@@ -13398,8 +13398,8 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="font-bold text-blue-600">Owners (Box C)</label>
-                            <input type="text" id="asb-owner-name" class="w-full border rounded px-2 py-1 font-bold mb-1" value="RODAHMAR SHIPPING SL" oninput="syncAsbatankvoy()">
-                            <textarea id="asb-owner-addr" class="w-full border rounded px-2 py-1 text-xs" rows="2" oninput="syncAsbatankvoy()">Calle Lérida 118, Barcelona</textarea>
+                            <input type="text" id="asb-owner-name" class="w-full border rounded px-2 py-1 font-bold mb-1" value="LandCharter Core PRO" oninput="syncAsbatankvoy()">
+                            <textarea id="asb-owner-addr" class="w-full border rounded px-2 py-1 text-xs" rows="2" oninput="syncAsbatankvoy()">Address / City, Country</textarea>
                         </div>
                         <div>
                             <label class="font-bold text-blue-600">Charterers (Box D)</label>
@@ -13623,7 +13623,7 @@
                     <div class="overflow-x-auto w-full -mx-4 px-4 sm:mx-0 sm:px-0">
                         <table class="gencon-grid w-full">
                             <tr>
-                                <td class="gencon-box w-1/2" colspan="2"><div class="gencon-box-title">A. Shipbroker</div><div class="font-bold">RODAHMAR SHIPPING SL</div></td>
+                                <td class="gencon-box w-1/2" colspan="2"><div class="gencon-box-title">A. Shipbroker</div><div class="font-bold">LandCharter Core PRO</div></td>
                                 <td class="gencon-box w-1/2" colspan="2"><div class="gencon-box-title">B. Place and date</div><div class="font-bold"><span class="lbl-place"></span>, <span class="lbl-date"></span></div></td>
                             </tr>
                             <tr>
@@ -14883,7 +14883,7 @@
                 VI. EXENCIÓN DE RESPONSABILIDAD Y FIRMAS / DISCLAIMER & SIGNATURES
             </h2>
             <p style="font-size: 7.2pt; color: #64748b; line-height: 1.3; margin: 0 0 25px 0; text-align: justify;">
-                <strong>Nota legal:</strong> Este informe es una estimación generada de forma automatizada por el sistema Land Charter Core PRO y el motor matemático RODAHMAR. Los cálculos se basan en distancias estimadas de navegación, consumos de combustible teóricos suministrados por el operador, y tarifas de búnker y puertos vigentes. Los valores reales pueden variar debido a condiciones climáticas adversas, demoras extraordinarias en terminales, variaciones de mercado o contingencias operativas imprevistas. Este documento sirve exclusivamente para el análisis preliminar de viabilidad comercial y no constituye un compromiso vinculante ni un contrato formal de transporte marítimo.
+                <strong>Nota legal:</strong> Este informe es una estimación generada de forma automatizada por el sistema Land Charter Core PRO y el motor matemático LandCharter Core PRO. Los cálculos se basan en distancias estimadas de navegación, consumos de combustible teóricos suministrados por el operador, y tarifas de búnker y puertos vigentes. Los valores reales pueden variar debido a condiciones climáticas adversas, demoras extraordinarias en terminales, variaciones de mercado o contingencias operativas imprevistas. Este documento sirve exclusivamente para el análisis preliminar de viabilidad comercial y no constituye un compromiso vinculante ni un contrato formal de transporte marítimo.
             </p>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; text-align: center; margin-top: 15px;">
                 <div>
@@ -15145,7 +15145,7 @@
     <div id="ai-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[100] hidden pointer-events-none flex items-start justify-center px-4 pb-4 pt-20 sm:px-6 sm:pb-6 no-print">
         <div class="bg-slate-900 border border-slate-700 rounded-xl shadow-2xl w-11/12 max-w-7xl flex flex-col max-h-[85vh] overflow-hidden">
             <div class="flex justify-between items-center gap-4 px-5 py-4 sm:px-6 border-b border-slate-800 shrink-0">
-                <h3 class="font-bold text-white flex items-center gap-2 min-w-0 pr-4" id="ai-modal-title"><i class="fa-solid fa-microchip text-indigo-400 shrink-0"></i> <span class="truncate">Asistente RODAHMAR IA</span></h3>
+                <h3 class="font-bold text-white flex items-center gap-2 min-w-0 pr-4" id="ai-modal-title"><i class="fa-solid fa-microchip text-indigo-400 shrink-0"></i> <span class="truncate">Asistente LandCharter IA</span></h3>
                 <button onclick="closeAIModal()" class="text-slate-400 hover:text-white shrink-0 w-10 h-10 inline-flex items-center justify-center rounded-lg hover:bg-slate-800 transition" aria-label="Cerrar informe"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div class="px-5 py-6 sm:px-8 lg:px-12 overflow-y-auto flex-1">
@@ -16518,7 +16518,7 @@
             "Cláusulas de Protección Sugeridas (Rider Clauses)": { en: "Suggested Protection Clauses (Rider Clauses)", fr: "Clauses de protection suggérées (Rider Clauses)" },
             "Estrategia de Negociación": { en: "Negotiation Strategy", fr: "Stratégie de négociation" },
             "Borrador de Respuesta (Para el Armador)": { en: "Response Draft (For Owner)", fr: "Brouillon de réponse (Pour l'Armateur)" },
-            "Asistente RODAHMAR IA": { en: "RODAHMAR AI Assistant", fr: "Assistant IA RODAHMAR" },
+            "Asistente LandCharter IA": { en: "LandCharter AI Assistant", fr: "Assistant IA LandCharter" },
             "Propuesta de Cláusula BAF (Rider Clause)": { en: "BAF Clause Proposal (Rider Clause)", fr: "Proposition de clause BAF (Rider Clause)" },
             "NO (Consolidado All-In)": { en: "NO (Consolidated All-In)", fr: "NON (Consolidé All-In)" },
             "SÍ (Itemizado)": { en: "YES (Itemized)", fr: "OUI (Détaillé)" },
@@ -46696,8 +46696,8 @@ function scheduleReactiveEngine() {
                     <div style="border-bottom: 3px solid #002060; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-start;">
                         <div>
                             <div style="display: flex; align-items: center; gap: 8px;">
-                                <span style="background: #002060; color: #ffffff; padding: 4px 8px; border-radius: 4px; font-weight: 900; font-size: 14px; letter-spacing: 0.05em;">RS</span>
-                                <strong style="font-size: 20px; color: #002060; text-transform: uppercase; letter-spacing: 0.02em;">Rodahmar Shipping SL</strong>
+                                <span style="background: #002060; color: #ffffff; padding: 4px 8px; border-radius: 4px; font-weight: 900; font-size: 14px; letter-spacing: 0.05em;">LC</span>
+                                <strong style="font-size: 20px; color: #002060; text-transform: uppercase; letter-spacing: 0.02em;">LandCharter Core PRO</strong>
                             </div>
                             <div style="font-size: 10px; text-transform: uppercase; color: #64748b; font-weight: 700; margin-top: 2px;">
                                 Land Charter Core PRO · Decision Support System (DSS) · Audit Engine v2.4
@@ -46890,7 +46890,7 @@ function scheduleReactiveEngine() {
                     <!-- FIRMA Y PIE DE PÁGINA -->
                     <div style="border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 20px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 9px; color: #64748b;">
                         <div>
-                            <strong>RODAHMAR SHIPPING SL</strong> · Departamento de Fletamentos & Mesa de Riesgos (Chartering Desk)<br/>
+                            <strong>LandCharter Core PRO</strong> · Departamento de Fletamentos & Mesa de Riesgos (Chartering Desk)<br/>
                             Documento generado automáticamente por el Motor DSS de Land Charter Core PRO.
                         </div>
                         <div style="text-align: right;">
@@ -47059,8 +47059,8 @@ function scheduleReactiveEngine() {
                     <div style="border-bottom: 3px solid #002060; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-start;">
                         <div>
                             <div style="display: flex; align-items: center; gap: 8px;">
-                                <span style="background: #002060; color: #ffffff; padding: 4px 8px; border-radius: 4px; font-weight: 900; font-size: 14px; letter-spacing: 0.05em;">RS</span>
-                                <strong style="font-size: 20px; color: #002060; text-transform: uppercase; letter-spacing: 0.02em;">Rodahmar Shipping SL</strong>
+                                <span style="background: #002060; color: #ffffff; padding: 4px 8px; border-radius: 4px; font-weight: 900; font-size: 14px; letter-spacing: 0.05em;">LC</span>
+                                <strong style="font-size: 20px; color: #002060; text-transform: uppercase; letter-spacing: 0.02em;">LandCharter Core PRO</strong>
                             </div>
                             <div style="font-size: 10px; text-transform: uppercase; color: #64748b; font-weight: 700; margin-top: 2px;">
                                 Land Charter Core PRO · Decision Support System (DSS) · Audit Engine v2.4
@@ -47253,7 +47253,7 @@ function scheduleReactiveEngine() {
                     <!-- FIRMA Y PIE DE PÁGINA -->
                     <div style="border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 20px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 9px; color: #64748b;">
                         <div>
-                            <strong>RODAHMAR SHIPPING SL</strong> · Departamento de Fletamentos & Mesa de Riesgos (Chartering Desk)<br/>
+                            <strong>LandCharter Core PRO</strong> · Departamento de Fletamentos & Mesa de Riesgos (Chartering Desk)<br/>
                             Documento generado automáticamente por el Motor DSS de Land Charter Core PRO.
                         </div>
                         <div style="text-align: right;">
@@ -47379,7 +47379,7 @@ function scheduleReactiveEngine() {
                 .join('\n            ');
 
             const headerMeta = [
-                ['ISSUED BY', 'RODAHMAR SHIPPING SL (AS DISPONENT OWNERS)'],
+                ['ISSUED BY', 'LandCharter Core PRO (AS DISPONENT OWNERS)'],
                 ['DATE', dateStr],
                 ['REF NO', refNo],
                 ['VALIDITY', '24 HOURS FROM ISSUANCE - SUBJECT UNREPLIED']
@@ -47387,7 +47387,7 @@ function scheduleReactiveEngine() {
 
             const mainTerms = [
                 ['ACCT', 'CHARTERERS ACCOUNT / AS NOMINATED BY CHARTERERS'],
-                ['OWNERS', 'RODAHMAR SHIPPING SL (AS DISPONENT OWNERS)'],
+                ['OWNERS', 'LandCharter Core PRO (AS DISPONENT OWNERS)'],
                 ['VESSEL', `${shipName} - ABT ${formattedDwt} MT DWT FULLY GEARED WITH 4 X 30 MT SWL CRANES AND ELECTRIC GRABS (${vesselType})`],
                 ['CARGO', `${cleanCargoQty} METRIC TONS 5% MOLOO (MORE OR LESS IN OWNERS' OPTION) OF ${cleanCommodity}`],
                 ['POL', `1 SAFE BERTH / 1 SAFE PORT ${cleanPol}`],
@@ -47447,7 +47447,7 @@ function scheduleReactiveEngine() {
     </style>
     <div style="border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 14px; break-inside: avoid; page-break-inside: avoid;">
         <div style="font-weight: bold; font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">
-            RODAHMAR SHIPPING SL - FIRM FIXTURE RECAP / OFERTA COMERCIAL
+            LandCharter Core PRO - FIRM FIXTURE RECAP / OFERTA COMERCIAL
         </div>
         <div style="font-size: 9.5pt; color: #334155; line-height: 1.55;">
             ${recapMetaRows(headerMeta)}
@@ -47499,7 +47499,7 @@ function scheduleReactiveEngine() {
     </div>
 
     <div style="border-top: 2px solid #0f172a; padding-top: 8px; margin-top: 14px; text-align: center; font-weight: bold; font-size: 9.5pt; break-inside: avoid; page-break-inside: avoid;">
-        END OF FIRM FIXTURE RECAP - RODAHMAR SHIPPING SL
+        END OF FIRM FIXTURE RECAP - LandCharter Core PRO
     </div>
 </div>
             `;
@@ -47942,7 +47942,7 @@ function scheduleReactiveEngine() {
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(16);
             doc.setTextColor(0, 32, 96);
-            doc.text('RODAHMAR SHIPPING SL', 14, 20);
+            doc.text('LandCharter Core PRO', 14, 20);
             
             doc.setFontSize(11);
             doc.setTextColor(30, 41, 59);
@@ -48007,7 +48007,7 @@ function scheduleReactiveEngine() {
             
             doc.setFont('courier', 'bold');
             doc.setFontSize(10);
-            doc.text('RODAHMAR SHIPPING SL - FIRM FIXTURE RECAP / OFERTA COMERCIAL', 14, 20);
+            doc.text('LandCharter Core PRO - FIRM FIXTURE RECAP / OFERTA COMERCIAL', 14, 20);
             doc.setFont('courier', 'normal');
             doc.setFontSize(8);
             
@@ -48042,7 +48042,7 @@ function scheduleReactiveEngine() {
                 `VALIDITY: 24 HOURS FROM ISSUANCE - DATE: ${new Date().toLocaleDateString('es-ES')}`,
                 '========================================================================',
                 '1. MAIN TERMS:',
-                `- OWNERS   : RODAHMAR SHIPPING SL (AS DISPONENT OWNERS)`,
+                `- OWNERS   : LandCharter Core PRO (AS DISPONENT OWNERS)`,
                 `- VESSEL   : ${shipName} - ABT ${formattedDwt} MT DWT FULLY GEARED WITH 4 X 30 MT SWL CRANES AND ELECTRIC GRABS`,
                 `- CARGO    : ${(Number(safeState.cargoQty) || 0).toLocaleString('en-US')} MT 5% MOLOO - ${String(safeState.commodity || 'CARGA GENERAL').toUpperCase()}`,
                 `- POL      : ${String(safeState.pol || 'TBA').toUpperCase()}`,
@@ -48212,9 +48212,9 @@ function scheduleReactiveEngine() {
                 return `
                     <div style="border-bottom:3px solid #002060;padding-bottom:16px;margin-bottom:24px;display:flex;justify-content:space-between;gap:24px;align-items:flex-start;">
                         <div style="display:flex;align-items:center;gap:12px;">
-                            <div style="width:44px;height:44px;border:2px solid #002060;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#002060;font-size:18px;font-weight:900;">RS</div>
+                            <div style="width:44px;height:44px;border:2px solid #002060;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#002060;font-size:18px;font-weight:900;">LC</div>
                             <div>
-                            <div style="font-size:22px;font-weight:900;color:#002060;letter-spacing:.02em;">Rodahmar Shipping</div>
+                            <div style="font-size:22px;font-weight:900;color:#002060;letter-spacing:.02em;">LandCharter Core PRO</div>
                             <div style="font-size:11px;text-transform:uppercase;color:#64748b;font-weight:700;">Land Charter Core PRO</div>
                             </div>
                         </div>
@@ -48261,9 +48261,9 @@ function scheduleReactiveEngine() {
             return `
                 <div style="border-bottom:3px solid #002060;padding-bottom:16px;margin-bottom:24px;display:flex;justify-content:space-between;gap:24px;align-items:flex-start;">
                     <div style="display:flex;align-items:center;gap:12px;">
-                        <div style="width:44px;height:44px;border:2px solid #002060;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#002060;font-size:18px;font-weight:900;">RS</div>
+                        <div style="width:44px;height:44px;border:2px solid #002060;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#002060;font-size:18px;font-weight:900;">LC</div>
                         <div>
-                            <div style="font-size:22px;font-weight:900;color:#002060;letter-spacing:.02em;">Rodahmar Shipping</div>
+                            <div style="font-size:22px;font-weight:900;color:#002060;letter-spacing:.02em;">LandCharter Core PRO</div>
                             <div style="font-size:11px;text-transform:uppercase;color:#64748b;font-weight:700;">Requerimientos documentales CBAM</div>
                         </div>
                     </div>
@@ -50481,7 +50481,7 @@ function scheduleReactiveEngine() {
 
                     <div class="bg-amber-950/20 p-4 rounded-xl border border-amber-800/40 mb-5 text-xs text-slate-300 space-y-2">
                         <p class="text-[11px] leading-relaxed text-amber-300">
-                            <strong>Nota:</strong> No se pudo conectar con el motor de IA Gemini. El sistema ha ejecutado el modelo de simulación paramétrico RODAHMAR local para calcular de forma precisa las demoras considerando distancia de ruta, calados de puerto, ritmos de estiba y vulnerabilidad del buque.
+                            <strong>Nota:</strong> No se pudo conectar con el motor de IA Gemini. El sistema ha ejecutado el modelo de simulación paramétrico LandCharter Core PRO local para calcular de forma precisa las demoras considerando distancia de ruta, calados de puerto, ritmos de estiba y vulnerabilidad del buque.
                         </p>
                     </div>
 
@@ -50829,7 +50829,7 @@ function scheduleReactiveEngine() {
             openAIModal(modalTitle, loaderText);
             document.getElementById('ai-modal').classList.add('light-mode');
             
-            let prompt = `Actúa como un bróker/auditor de fletamento. Analiza los datos de este cálculo RODAHMAR:
+            let prompt = `Actúa como un bróker/auditor de fletamento. Analiza los datos de este cálculo LandCharter Core PRO:
             Buque: ${State.vessel} (${State.class})
             Ruta: ${State.pol} a ${State.pod}
             Días Estimados: ${State.totalDays.toFixed(1)}
@@ -50851,7 +50851,7 @@ function scheduleReactiveEngine() {
             5. Para compatibilidad heredada, genera también la Cláusula ETS/CO₂ sugerida envuelta estrictamente dentro de un elemento <span id="feasibility-rider-text">...</span>.`;
 
             if (currentLang === 'en') {
-                prompt = `Act as a chartering broker/auditor. Analyze the data from this RODAHMAR calculation:
+                prompt = `Act as a chartering broker/auditor. Analyze the data from this LandCharter Core PRO calculation:
                 Vessel: ${State.vessel} (${State.class})
                 Route: ${State.pol} to ${State.pod}
                 Estimated Days: ${State.totalDays.toFixed(1)}
@@ -50872,7 +50872,7 @@ function scheduleReactiveEngine() {
                 4. <strong>Suggested Delay Clause:</strong> Wrap ONLY the exact suggested legal text of the clause to mitigate delays or demurrage risks (excluding any explanations before or after) strictly inside a <span id="feasibility-delay-text">...</span> element. The suggested Rider clause text inside the span must always be written in English.
                 5. For legacy compatibility, also generate the suggested ETS/CO₂ clause wrapped strictly inside a <span id="feasibility-rider-text">...</span> element, and the suggested Rider clause text inside the span must always be written in English.`;
             } else if (currentLang === 'fr') {
-                prompt = `Agissez en tant que courtier/auditeur d'affrètement. Analysez les données de ce calcul RODAHMAR :
+                prompt = `Agissez en tant que courtier/auditeur d'affrètement. Analysez les données de ce calcul LandCharter Core PRO :
                 Navire : ${State.vessel} (${State.class})
                 Itinéraire : ${State.pol} à ${State.pod}
                 Jours estimés : ${State.totalDays.toFixed(1)}
@@ -75031,14 +75031,14 @@ window.actualizarGrabCapacityVisibility = function() {
                 if (!jsPdfCtor) throw new Error('jsPDF no está disponible.');
                 const doc = new jsPdfCtor({ unit: 'mm', format: 'a4', orientation: 'portrait' });
                 const issuedAt = new Date().toLocaleDateString('es-ES');
-                const disclaimer = 'Quotation subject to carrier space, equipment availability, final booking confirmation, applicable local charges, taxes, duties, customs inspections, congestion, force majeure events and any carrier or terminal surcharges valid at time of shipment. Rates are confidential and issued without prejudice to Rodahmar Shipping standard terms and conditions.';
+                const disclaimer = 'Quotation subject to carrier space, equipment availability, final booking confirmation, applicable local charges, taxes, duties, customs inspections, congestion, force majeure events and any carrier or terminal surcharges valid at time of shipment. Rates are confidential and issued without prejudice to LandCharter Core PRO standard terms and conditions.';
 
                 doc.setFillColor(7, 54, 66);
                 doc.rect(0, 0, 210, 30, 'F');
                 doc.setTextColor(255, 255, 255);
                 doc.setFont('helvetica', 'bold');
                 doc.setFontSize(18);
-                doc.text('RODAHMAR SHIPPING', 14, 14);
+                doc.text('LandCharter Core PRO', 14, 14);
                 doc.setFontSize(9);
                 doc.text('Professional Logistics Quotation', 14, 22);
                 doc.setFont('helvetica', 'normal');
@@ -76291,7 +76291,7 @@ window.actualizarGrabCapacityVisibility = function() {
 
     <!-- =====================================================================
          INTEGRACIÓN DE TRADUCCIÓN AUTOMÁTICA UNIVERSAL Y SELECTOR DE IDIOMA
-         (RODAHMAR ROAD / LAND CHARTER CORE PRO)
+         (CORE PRO ROAD / LAND CHARTER CORE PRO)
          ===================================================================== -->
     <style id="google-translate-custom-styles">
     /* Ocultar por completo la barra superior nativa y la ruedita de Google Translate */

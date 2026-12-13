@@ -1710,7 +1710,7 @@
                     if (!key) continue;
                     const val = localStorage.getItem(key);
                     if (!val) continue;
-                    if (/ref|session|rdm|contract|expediente|dossier/i.test(key) || val.includes('RDM/')) {
+                    if (/ref|session|rdm|ccp|contract|expediente|dossier/i.test(key) || val.includes('RDM/') || val.includes('CCP/')) {
                         try {
                             const parsedJson = JSON.parse(val);
                             const ref = extractReferenceFromValue(parsedJson);
@@ -1730,7 +1730,7 @@
                     if (!key) continue;
                     const val = sessionStorage.getItem(key);
                     if (!val) continue;
-                    if (/ref|session|rdm|contract|expediente|dossier/i.test(key) || val.includes('RDM/')) {
+                    if (/ref|session|rdm|ccp|contract|expediente|dossier/i.test(key) || val.includes('RDM/') || val.includes('CCP/')) {
                         try {
                             const parsedJson = JSON.parse(val);
                             const ref = extractReferenceFromValue(parsedJson);
@@ -1922,9 +1922,9 @@
                 activeRef = await fetchRemoteActiveSessionState();
             }
             if (!activeRef) {
-                addLog(`[WARNING] ${getTimestamp()} - [CARGAR DATOS] No se detectó ninguna sesión activa. Abra un expediente en Core PRO (ej. RDM/2026-0080).`);
+                addLog(`[WARNING] ${getTimestamp()} - [CARGAR DATOS] No se detectó ninguna sesión activa. Abra un expediente en Core PRO (ej. CCP/2026-0080).`);
                 if (typeof window.alert === 'function') {
-                    window.alert('No se detectó ninguna sesión activa en Core PRO (ej. RDM/2026-0080).');
+                    window.alert('No se detectó ninguna sesión activa en Core PRO (ej. CCP/2026-0080).');
                 }
                 return;
             }

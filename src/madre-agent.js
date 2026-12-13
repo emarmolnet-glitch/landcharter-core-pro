@@ -343,8 +343,8 @@ export function updateActiveSessionReference(ref) {
     || window.State?.project_ref 
     || window.referenciaActivaGlobal 
     || document.getElementById("quick-ref")?.value 
-    || "RDM/2026-0042";
-  activeRefEl.textContent = String(currentRef).trim() || "RDM/2026-0042";
+    || "CCP/2026-0042";
+  activeRefEl.textContent = String(currentRef).trim() || "CCP/2026-0042";
 }
 
 export function updateMadreStatusUI(status) {

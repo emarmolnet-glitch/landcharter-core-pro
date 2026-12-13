@@ -112,7 +112,7 @@ function resolveCanonicalProjectRef(incomingRef, dossierRef, parentRef, referenc
       return c.trim();
     }
   }
-  return `RDM/${new Date().getFullYear()}-${Date.now().toString().slice(-4)}`;
+  return `CCP/${new Date().getFullYear()}-${Date.now().toString().slice(-4)}`;
 }
 
 function isMissingTableError(error) {
