@@ -9,7 +9,7 @@ using SeaCharter.Models.Pricing;
 namespace SeaCharter.Services.Pricing
 {
     /// <summary>
-    /// Servicio de generacion documental para ofertas de venta Rodahmar Shipping.
+    /// Servicio de generacion documental para ofertas de venta LandCharter Core PRO.
     /// En la aplicacion Netlify el PDF se renderiza con jsPDF y se persiste en Blobs; este servicio
     /// conserva el contrato C# equivalente para integraciones .NET que usen QuestPDF o iText7.
     /// </summary>
@@ -29,7 +29,7 @@ namespace SeaCharter.Services.Pricing
 
             var lines = new List<string>
             {
-                "RODAHMAR SHIPPING",
+                "LandCharter Core PRO",
                 $"Sales Quote: {quote.QuoteId}",
                 $"Customer: {quote.CustomerName}",
                 $"Route: {quote.PortOfLoading} -> {quote.PortOfDischarge}",

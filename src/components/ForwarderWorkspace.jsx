@@ -4065,7 +4065,7 @@ function ForwarderWorkspaceInner(props = {}) {
       const isDescriptiveCandidate = rawCandidateRef && rawCandidateRef.length > 150;
       const extractedTitle = isDescriptiveCandidate ? rawCandidateRef : (projectToSave?.project_title || activeProject?.project_title || projectToSave?.client_name || activeProject?.client_name);
 
-      const effectiveProjectRef = rawCandidateRef || getActiveGlobalReference() || `RDM/${new Date().getFullYear()}-${Date.now().toString().slice(-4)}`;
+      const effectiveProjectRef = rawCandidateRef || getActiveGlobalReference() || `CCP/${new Date().getFullYear()}-${Date.now().toString().slice(-4)}`;
       
       // Forzar que el estado local también pierda el sufijo basura
       if (activeProject) {
@@ -5831,7 +5831,7 @@ function ForwarderWorkspaceInner(props = {}) {
           : null;
         const defaultProj = {
           id: `proj-${Date.now()}`,
-          project_ref: urlRef || 'RDM/2026-001',
+          project_ref: urlRef || 'CCP/2026-001',
           client_name: 'Proyecto Principal / Agente',
           status: 'Borrador',
           items: [],
@@ -7943,7 +7943,7 @@ function ForwarderWorkspaceInner(props = {}) {
                   </button>
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">
-                      # REF: {activeProject.project_ref || 'RDM/2026-001'}
+                      # REF: {activeProject.project_ref || 'CCP/2026-001'}
                     </span>
                     <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 uppercase tracking-wide">
                       {activeProject.status || 'Borrador'}

@@ -74,7 +74,7 @@
             `${vessel.vesselName || 'No presente'} | ${money(vessel.ownerCost)} | ${money(vessel.ownerInternalPrice)} | ${money(vessel.chartererSaleFreight)}`
         ).join('\n');
         const printableReport = [
-            'RODAHMAR SHIPPING SL - MOTOR NPL INDEPENDIENTE',
+            'LANDCHARTER CORE PRO - MOTOR NPL INDEPENDIENTE',
             `Documento: ${analysis.documentType}`,
             `Motor de analisis: ${analysisEngine.name} v${analysisEngine.version}`,
             `Fecha: ${new Date().toISOString().slice(0, 10)}`,

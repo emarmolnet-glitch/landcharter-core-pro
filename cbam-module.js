@@ -307,7 +307,7 @@ function drawHeader(doc, subtitle) {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(22);
     doc.setTextColor(0, 32, 96);
-    doc.text('Rodahmar Shipping', 18, 20);
+    doc.text('LandCharter Core PRO', 18, 20);
     doc.setFontSize(10);
     doc.setTextColor(71, 85, 105);
     doc.text('Land Charter Core PRO · Cumplimiento CBAM', 18, 27);
