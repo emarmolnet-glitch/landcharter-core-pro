@@ -9056,6 +9056,10 @@
             border-color: #0f766e !important;
         }
 
+        #sidebar-link-databridge {
+            display: none !important;
+        }
+
         .app-sidebar .sidebar-icon {
             width: 18px;
             height: 18px;
@@ -9894,14 +9898,16 @@
                     <span class="sidebar-label">SeaCharter Core PRO</span>
                 </a>
 
-                <!-- Data Bridge (movido de ⋮) -->
+                <!-- Data Bridge (oculto en panel lateral izquierdo) -->
                 <a
                     id="sidebar-link-databridge"
                     href="https://calm-shortbread-55bcfc.netlify.app/"
                     target="_blank"
                     rel="noopener noreferrer"
                     onclick="openDataBridgeDashboard(event);"
-                    class="sidebar-nav-btn"
+                    class="sidebar-nav-btn hidden"
+                    hidden
+                    style="display: none !important;"
                     title="Data Bridge"
                     aria-label="Data Bridge"
                 >
