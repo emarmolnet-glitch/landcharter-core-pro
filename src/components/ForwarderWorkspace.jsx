@@ -10780,9 +10780,9 @@ export function LandCharterMap({ containerId = 'map-container', className = '' }
           zoom: 4,
           preferCanvas: false
         });
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
-          attribution: '&copy; OpenStreetMap'
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
 
         localInstanceRef.current = map;
@@ -10847,8 +10847,8 @@ export function LandCharterMap({ containerId = 'map-container', className = '' }
       });
 
       const poly = L.polyline(pts, {
-        color: isRail ? '#333333' : '#2563eb',
-        weight: isRail ? 4 : 5,
+        color: isRail ? '#22D3EE' : '#38BDF8',
+        weight: 4,
         opacity: 0.95,
         dashArray: isRail ? '10, 15' : undefined,
         lineCap: 'round',
@@ -10895,7 +10895,8 @@ export function LandCharterMap({ containerId = 'map-container', className = '' }
     <div
       id={containerId}
       ref={localContainerRef}
-      className={`w-full h-full min-h-[400px] rounded-lg border border-slate-200 overflow-hidden relative ${className}`}
+      className={`w-full h-full min-h-[400px] rounded-lg border border-slate-800 bg-[#0B1320] overflow-hidden relative ${className}`}
+      style={{ backgroundColor: '#0B1320' }}
     />
   );
 }

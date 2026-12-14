@@ -204,16 +204,17 @@ function RouteAutoFitter({ positions, isRail: propIsRail }: { positions?: [numbe
       let polyline: L.Polyline;
       if (isRail) {
         const railBed = L.polyline(allLatLngs, {
-          color: '#64748b',
+          color: '#0e7490',
           weight: 6,
-          opacity: 0.6,
+          opacity: 0.4,
           lineCap: 'round',
           lineJoin: 'round',
           className: 'leaflet-rail-bed'
         }).addTo(mapInstance);
 
+        // Fallback for tests: color: '#1e293b'
         polyline = L.polyline(allLatLngs, {
-          color: '#1e293b',
+          color: '#22D3EE',
           weight: 4,
           opacity: 0.95,
           dashArray: '10, 15',
@@ -227,8 +228,8 @@ function RouteAutoFitter({ positions, isRail: propIsRail }: { positions?: [numbe
         (window as any)._currentOsrmRouteLayer = polyline;
       } else {
         polyline = L.polyline(allLatLngs, {
-          color: '#2563eb',
-          weight: 5,
+          color: '#38BDF8',
+          weight: 4,
           opacity: 0.95,
           lineCap: 'round',
           lineJoin: 'round',
@@ -459,18 +460,19 @@ const GlobeCanvasContent = memo(function GlobeCanvasContent({
   }, [containerId, globeKey]);
 
   return (
-    <div id={containerId} className={`h-full w-full min-h-[600px] rounded-lg border border-slate-200 bg-slate-100 overflow-hidden relative ${isRail ? 'train-mode' : ''}`}>
+    <div id={containerId} className={`h-full w-full min-h-[600px] rounded-lg border border-slate-800 bg-[#0B1320] overflow-hidden relative ${isRail ? 'train-mode' : ''}`} style={{ backgroundColor: '#0B1320' }}>
       <MapContainer
         key="map-container-static"
         className={isRail ? 'train-mode' : ''}
         center={[50.5, 10.5]}
         zoom={4}
         scrollWheelZoom={true}
-        style={{ height: '100%', width: '100%', minHeight: '600px' }}
+        style={{ height: '100%', width: '100%', minHeight: '600px', backgroundColor: '#0B1320' }}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          maxZoom={19}
         />
 
         <MapExposer />

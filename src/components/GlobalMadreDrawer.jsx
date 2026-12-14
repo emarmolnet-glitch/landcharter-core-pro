@@ -292,13 +292,17 @@ export function Header({ isMadreOpen: controlledOpen, setIsMadreOpen: controlled
   const toggleOpen = controlledSetOpen ? () => controlledSetOpen(!currentOpen) : () => setIsMadreOpen(!isMadreOpen);
 
   return (
-    <header className="app-header bg-white border-b border-slate-200 px-4 py-2 flex items-center justify-between">
+    <header className="app-header bg-[#0B1F3A] border-b border-[#1E293B] px-4 py-2 flex items-center justify-between h-14">
+      <div className="flex items-center gap-2">
+        <span style={{ color: '#FFFFFF', fontWeight: 600, letterSpacing: '-0.01em', fontSize: '15px' }}>LandCharter Core</span>
+        <span style={{ background: '#FFFFFF', color: '#0B1F3A', fontWeight: 800, fontSize: '10px', padding: '2px 6px', borderRadius: '9999px' }}>PRO</span>
+      </div>
       <div className="flex items-center gap-2">
         <button
           type="button"
           id="btn-madre-header-toggle"
           onClick={() => setIsMadreOpen(!isMadreOpen)}
-          className="relative group flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full border border-slate-200 hover:scale-105 transition-transform duration-200 shadow-sm cursor-pointer shrink-0"
+          className="relative group flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full border border-white/20 bg-slate-900 hover:scale-105 transition-transform duration-200 shadow-sm cursor-pointer shrink-0"
           title="Auditoría Estratégica MADRE"
           aria-label="Toggle MADRE"
         >
