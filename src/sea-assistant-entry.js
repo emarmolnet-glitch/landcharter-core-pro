@@ -2483,10 +2483,20 @@ const fileInput = root.querySelector("#sca-file-input");
     applyPosition();
   };
 
+  const updateToggleIcon = (open) => {
+    const chevronSvg = toggleButton.querySelector("svg.sca-toggle-chevron, svg");
+    if (chevronSvg) {
+      chevronSvg.innerHTML = open
+        ? '<polyline points="9 18 15 12 9 6"></polyline>'
+        : '<polyline points="15 18 9 12 15 6"></polyline>';
+    }
+  };
+
   const setOpen = (open) => {
     panel.hidden = !open;
     toggleButton.setAttribute("aria-expanded", String(open));
     toggleButton.setAttribute("aria-label", open ? "Ocultar Asistente SeaCharter" : "Abrir Asistente SeaCharter");
+    updateToggleIcon(open);
     if (open) {
       panel.classList.remove("is-minimized");
       minimizeButton.setAttribute("aria-expanded", "true");
@@ -2539,6 +2549,20 @@ const fileInput = root.querySelector("#sca-file-input");
   };
 
   toggleButton.addEventListener("click", () => setOpen(panel.hidden));
+  toggleButton.addEventListener("mouseenter", () => {
+    if (panel.hidden) setOpen(true);
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (panel.hidden) return;
+    if (
+      event.target.closest("#sea-assistant-panel") ||
+      event.target.closest("#sea-assistant-toggle") ||
+      event.target.closest(".sca-root")
+    ) {
+      return;
+    }
+    setOpen(false);
+  });
   speechToggle.addEventListener("click", () => setSpeechEnabled(!speechEnabled));
   minimizeButton.addEventListener("click", () => {
     const minimized = panel.classList.toggle("is-minimized");
